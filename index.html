@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Half-Year Anniversary ❤️</title>
+  
+  <!-- Premium Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       CSS VARIABLES & THEME SETUP
+       ========================================== */
+    :root {
+      --color-primary: #ff4b82;      /* Beautiful romantic pink */
+      --color-primary-glow: rgba(255, 75, 130, 0.4);
+      --color-secondary: #f3e8ff;    /* Soft Lavender */
+      --color-accent-gold: #dfb76c;  /* Soft Warm Gold */
+      --color-bg-gradient-1: #ffeef2;
+      --color-bg-gradient-2: #fff5f7;
+      --color-bg-gradient-3: #f3e8ff;
+      --color-bg-gradient-4: #fff9e6;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-handwritten: 'Sacramento', cursive;
+      --glass-bg: rgba(255, 255, 255, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.5);
+      --glass-shadow: 0 15px 35px rgba(255, 182, 193, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: #3d3135;
+      background: linear-gradient(-45deg, var(--color-bg-gradient-1), var(--color-bg-gradient-2), var(--color-bg-gradient-3), var(--color-bg-gradient-4));
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* 60 FPS Background Gradient Animation */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 75, 130, 0.4);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 75, 130, 0.6);
+    }
+
+    /* ==========================================
+       BACKGROUND MAGICAL EFFECTS (Blobs & Canvas)
+       ========================================== */
+    .bg-blobs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.6;
+      animation: floatBlob 25s infinite alternate ease-in-out;
+    }
+
+    .blob-pink {
+      top: -10%;
+      left: -10%;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.7) 0%, rgba(255,255,255,0) 70%);
+      animation-duration: 22s;
+    }
+
+    .blob-lavender {
+      bottom: -10%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(230, 210, 255, 0.6) 0%, rgba(255,255,255,0) 70%);
+      animation-duration: 30s;
+    }
+
+    .blob-gold {
+      top: 40%;
+      left: 20%;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, rgba(255, 235, 180, 0.5) 0%, rgba(255,255,255,0) 70%);
+      animation-duration: 26s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(6vw, -8vh) scale(1.15); }
+      100% { transform: translate(-4vw, 4vh) scale(0.9); }
+    }
+
+    /* Sparkle Canvas */
+    #sparkle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Spawning Floating Emojis / Hearts */
+    .floating-emoji {
+      position: fixed;
+      bottom: -50px;
+      pointer-events: none;
+      z-index: -1;
+      animation: riseAndRotate var(--rise-duration) linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes riseAndRotate {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+      }
+      10% {
+        opacity: var(--emoji-opacity);
+      }
+      90% {
+        opacity: var(--emoji-opacity);
+      }
+      100% {
+        transform: translateY(-110vh) rotate(var(--emoji-rotate)) scale(var(--emoji-scale));
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================
+       GLASSMORPHISM CONTAINER LAYOUTS
+       ========================================== */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--glass-shadow);
+      padding: 40px;
+      margin-bottom: 60px;
+      transition: box-shadow 0.5s ease, transform 0.5s ease;
+    }
+
+    .glass-card:hover {
+      box-shadow: 0 20px 45px rgba(255, 182, 193, 0.25);
+    }
+
+    /* ==========================================
+       HERO SECTION
+       ========================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 400;
+      color: #331f24;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
+      animation: fadeInDown 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      opacity: 0;
+    }
+
+    .hero-typing-container {
+      height: 60px;
+      margin-bottom: 25px;
+    }
+
+    .hero-typing {
+      font-family: var(--font-handwritten);
+      font-size: 3rem;
+      color: var(--color-primary);
+      text-shadow: 0 4px 15px rgba(255, 75, 130, 0.15);
+      border-right: 3px solid var(--color-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      animation: blinkCursor 0.8s infinite;
+      display: inline-block;
+      padding-right: 5px;
+    }
+
+    @keyframes blinkCursor {
+      50% { border-color: transparent; }
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: #705b61;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      max-width: 600px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .hero-subtitle.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Down Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--color-primary);
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      opacity: 0.8;
+      animation: pulseUpDown 2s infinite ease-in-out;
+    }
+
+    .scroll-indicator svg {
+      margin-top: 8px;
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    @keyframes pulseUpDown {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(10px); opacity: 1; }
+    }
+
+    /* ==========================================
+       FLOATING MEMORIES GALLERY
+       ========================================== */
+    .memories-section {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 400;
+      color: #331f24;
+      margin-bottom: 50px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '💕';
+      font-size: 1.5rem;
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Interactive floating scattered photo table */
+    .memories-container {
+      position: relative;
+      height: 520px;
+      width: 100%;
+      margin: 40px 0;
+      z-index: 20;
+    }
+
+    /* Separating float wrapper from visual card details */
+    .memory-wrapper {
+      position: absolute;
+      animation: floatWrapper var(--float-dur) ease-in-out infinite alternate;
+      animation-delay: var(--float-delay);
+      transform-origin: center;
+      z-index: 5;
+    }
+
+    @keyframes floatWrapper {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-18px); }
+    }
+
+    .memory-card {
+      width: 240px;
+      height: 320px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(220, 150, 160, 0.15);
+      padding: 10px 10px 45px 10px;
+      cursor: pointer;
+      transform: rotate(var(--rot-angle)) scale(0.96);
+      filter: blur(2.5px) brightness(0.72) saturate(0.85);
+      transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      position: relative;
+    }
+
+    .memory-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* Polarotted Handwritten Caption */
+    .memory-card::after {
+      content: attr(data-caption);
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-handwritten);
+      font-size: 1.8rem;
+      color: var(--color-primary);
+      font-weight: 500;
+    }
+
+    /* Premium hover behavior */
+    .memory-wrapper:hover {
+      animation-play-state: paused;
+      z-index: 1000;
+    }
+
+    .memory-wrapper:hover .memory-card {
+      transform: rotate(0deg) scale(1.12);
+      filter: blur(0px) brightness(1) saturate(1.2);
+      box-shadow: 0 0 25px rgba(255, 75, 130, 0.65), 0 20px 40px rgba(0, 0, 0, 0.12);
+      border-color: var(--color-primary);
+    }
+
+    /* ==========================================
+       TOGETHER COUNTER SECTION
+       ========================================== */
+    .counter-section {
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      margin-top: 40px;
+    }
+
+    .counter-item {
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      padding: 20px 10px;
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.08);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .counter-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(255, 75, 130, 0.15);
+      border-color: rgba(255, 75, 130, 0.3);
+    }
+
+    .counter-value {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .counter-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #705b61;
+      font-weight: 500;
+    }
+
+    .counter-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-accent-gold));
+      opacity: 0.8;
+    }
+
+    .counter-tagline {
+      margin-top: 35px;
+      font-family: var(--font-handwritten);
+      font-size: 2.2rem;
+      color: #331f24;
+      font-weight: 500;
+    }
+
+    /* ==========================================
+       LOVE LETTER SECTION
+       ========================================== */
+    .letter-section {
+      padding: 60px 0;
+    }
+
+    .letter-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '💌';
+      font-size: 4rem;
+      position: absolute;
+      top: -20px;
+      right: -10px;
+      opacity: 0.07;
+      transform: rotate(15deg);
+    }
+
+    .letter-content {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      line-height: 1.85;
+      color: #382c2f;
+      text-align: justify;
+      word-spacing: 1px;
+    }
+
+    /* Smooth revealing lines on scroll */
+    .reveal-p {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+      margin-bottom: 28px;
+    }
+
+    .reveal-p.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Highlighted terms inside the letter */
+    .letter-highlight {
+      color: var(--color-primary);
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .letter-highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 75, 130, 0.12);
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    .letter-signature {
+      margin-top: 40px;
+      text-align: right;
+      font-family: var(--font-handwritten);
+      font-size: 2.4rem;
+      color: var(--color-primary);
+    }
+
+    /* ==========================================
+       NAVIGATION / CONTROL FLOATING DOCK
+       ========================================== */
+    .nav-dock {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      padding: 8px 16px;
+      box-shadow: 0 10px 30px rgba(255, 75, 130, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 10000;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .nav-dock.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dock-btn {
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 35px;
+      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      position: relative;
+      overflow: hidden;
+      color: #614c51;
+      text-decoration: none;
+    }
+
+    .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .dock-btn.active-music {
+      background: rgba(255, 75, 130, 0.1);
+      color: var(--color-primary);
+      box-shadow: inset 0 0 10px rgba(255, 75, 130, 0.1);
+    }
+
+    /* Rotating animation for music button when playing */
+    .dock-btn.active-music .dock-icon {
+      animation: gentleSpin 4s linear infinite;
+    }
+
+    @keyframes gentleSpin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .dock-icon {
+      font-size: 1.3rem;
+      margin-bottom: 2px;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .dock-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Ripple Effect */
+    .btn-ripple {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 75, 130, 0.35);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      animation: clickRipple 0.6s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes clickRipple {
+      to {
+        transform: translate(-50%, -50%) scale(22);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================
+       DESKTOP EXCLUSIVE CUSTOM CURSOR
+       ========================================== */
+    .custom-cursor {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: var(--color-primary);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 100000;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px var(--color-primary), 0 0 30px var(--color-primary-glow);
+      transition: transform 0.1s ease;
+      display: none;
+    }
+
+    .custom-cursor-follower {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid rgba(255, 75, 130, 0.45);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.16s cubic-bezier(0.25, 1, 0.5, 1);
+      display: none;
+    }
+
+    /* Desktop only cursor display */
+    @media (pointer: fine) {
+      .custom-cursor, .custom-cursor-follower {
+        display: block;
+      }
+    }
+
+    /* Trailing particle sparkler */
+    .cursor-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      font-size: 10px;
+      animation: fadeOutSparkle 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeOutSparkle {
+      0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================
+       SECTION TRANSITIONS (Observer)
+       ========================================== */
+    .section-reveal {
+      opacity: 0;
+      transform: translateY(45px) scale(0.97);
+      transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .section-reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==========================================
+       FOOTER SECTION
+       ========================================== */
+    footer {
+      padding: 60px 20px 120px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-card {
+      display: inline-block;
+      padding: 20px 40px;
+    }
+
+    .footer-heart {
+      color: var(--color-primary);
+      font-size: 1.6rem;
+      display: inline-block;
+      animation: heartbeat 1.4s infinite ease-in-out;
+    }
+
+    .footer-infinity {
+      color: var(--color-accent-gold);
+      font-size: 1.5rem;
+      display: inline-block;
+      animation: heartbeat 1.4s infinite ease-in-out;
+      animation-delay: 0.2s;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.18); }
+      70% { transform: scale(1); }
+    }
+
+    .footer-text-love {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: #331f24;
+      margin-bottom: 6px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-text-name {
+      font-family: var(--font-handwritten);
+      font-size: 2.2rem;
+      color: var(--color-primary);
+      margin-top: 5px;
+    }
+
+    /* ==========================================
+       RESPONSIVE ADAPTATIONS
+       ========================================== */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.3rem;
+      }
+      .hero-typing {
+        font-size: 2rem;
+      }
+      .hero-typing-container {
+        height: 45px;
+      }
+      .section-title {
+        font-size: 2.1rem;
+      }
+      .counter-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .counter-item:nth-child(4), .counter-item:nth-child(5) {
+        grid-column: span 1;
+      }
+      .counter-value {
+        font-size: 2.1rem;
+      }
+      /* Center alignment grid wrapper for mobile */
+      .counter-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .counter-item {
+        flex: 1 1 28%;
+        min-width: 80px;
+      }
+      .memories-container {
+        height: 640px;
+      }
+      .memory-card {
+        width: 170px;
+        height: 240px;
+        padding: 6px 6px 30px 6px;
+        filter: blur(0px) brightness(0.9) saturate(0.95); /* Better visibility on tap devices */
+      }
+      .memory-card::after {
+        font-size: 1.3rem;
+        bottom: 5px;
+      }
+      .letter-content {
+        font-size: 1.15rem;
+        text-align: left;
+      }
+      .nav-dock {
+        bottom: 15px;
+        padding: 6px 12px;
+        gap: 6px;
+      }
+      .dock-btn {
+        padding: 8px 12px;
+      }
+      .dock-icon {
+        font-size: 1.1rem;
+      }
+      .dock-label {
+        font-size: 0.55rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .counter-item {
+        flex: 1 1 42%;
+      }
+      .memories-container {
+        height: 700px;
+      }
+    }
+
+    /* Utility classes */
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND BLOBS & CANVAS -->
+  <div class="bg-blobs">
+    <div class="blob blob-pink"></div>
+    <div class="blob blob-lavender"></div>
+    <div class="blob blob-gold"></div>
+  </div>
+  <canvas id="sparkle-canvas"></canvas>
+
+  <!-- DESKTOP EXCLUSIVE CUSTOM CURSOR -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-follower" id="cursor-follower"></div>
+
+  <!-- HIDDEN AUDIO ENGINE -->
+  <audio id="audio-player" loop preload="auto"></audio>
+
+  <!-- ==========================================
+       HERO SECTION
+       ========================================== -->
+  <header class="hero" id="section-hero">
+    <h1 class="hero-title">Happy Half-Year Anniversary ❤️</h1>
+    <div class="hero-typing-container">
+      <span class="hero-typing" id="typing-text"></span>
+    </div>
+    <p class="hero-subtitle" id="hero-sub">Six beautiful months of shared laughter, magical memories, and infinite love.</p>
+    
+    <div class="scroll-indicator" onclick="scrollToSection('section-memories')">
+      <span>Our Memories</span>
+      <svg viewBox="0 0 24 24">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       FLOATING MEMORIES GALLERY
+       ========================================== */ -->
+  <section class="container memories-section section-reveal" id="section-memories">
+    <h2 class="section-title">Our Floating Memories</h2>
+    
+    <div class="memories-container" id="gallery-container">
+      <!-- Photos are generated and scattered automatically by JS -->
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TOGETHER COUNTER SECTION
+       ========================================== -->
+  <section class="container counter-section section-reveal" id="section-counter">
+    <div class="glass-card">
+      <h2 class="section-title" style="margin-bottom: 20px;">Together We Have Shared</h2>
+      
+      <div class="counter-grid">
+        <div class="counter-item">
+          <div class="counter-value" id="count-months">00</div>
+          <div class="counter-label">Months</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-value" id="count-days">00</div>
+          <div class="counter-label">Days</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-value" id="count-hours">00</div>
+          <div class="counter-label">Hours</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-value" id="count-minutes">00</div>
+          <div class="counter-label">Minutes</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-value" id="count-seconds">00</div>
+          <div class="counter-label">Seconds</div>
+        </div>
+      </div>
+      
+      <div class="counter-tagline" id="counter-phrase">And every millisecond has been pure magic... ✨</div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       LOVE LETTER SECTION
+       ========================================== -->
+  <section class="container letter-section section-reveal" id="section-letter">
+    <div class="glass-card letter-card">
+      <h2 class="section-title">My Letter to You</h2>
+      
+      <!-- Letter paragraph container where JS appends split text for line-by-line scroll animations -->
+      <div class="letter-content" id="letter-content-container">
+        <!-- Lines injected dynamically by JS to preserve paragraph-by-paragraph scroll triggers -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER SECTION
+       ========================================== -->
+  <footer class="section-reveal">
+    <div class="glass-card footer-card">
+      <div class="footer-text-love">Made with Infinite Love <span class="footer-heart">❤️</span></div>
+      <div class="footer-text-love">For My Sompriti <span class="footer-infinity">♾️</span></div>
+      <div class="footer-text-name">Happy Anniversary, My Babbbyyy!</div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       FLOATING INTERACTIVE NAVIGATION DOCK
+       ========================================== -->
+  <nav class="nav-dock" id="bottom-dock">
+    <button class="dock-btn" id="dock-music" onclick="toggleMusic()" title="Play / Pause Background Music">
+      <span class="dock-icon" id="music-icon">❤️</span>
+      <span class="dock-label" id="music-label">Play Music</span>
+    </button>
+    <button class="dock-btn" onclick="scrollToSection('section-memories')" title="Jump to Scattered Memories">
+      <span class="dock-icon">📸</span>
+      <span class="dock-label">Memories</span>
+    </button>
+    <button class="dock-btn" onclick="scrollToSection('section-letter')" title="Read my sincere Love Letter">
+      <span class="dock-icon">💌</span>
+      <span class="dock-label">Letter</span>
+    </button>
+    <button class="dock-btn" onclick="scrollToSection('section-hero')" title="Return to Top">
+      <span class="dock-icon">⬆</span>
+      <span class="dock-label">Top</span>
+    </button>
+  </nav>
+
+
+  <!-- ==========================================
+       JAVASCRIPT ARCHITECTURE
+       ========================================== -->
+  <script>
+    /* ==========================================
+       USER EDITABLE CONFIGURATIONS (GIFT CONFIG)
+       ========================================== */
+
+    // 1. Anniversary Start Date (YYYY-MM-DD format)
+    const anniversaryDate = "2026-01-03";
+
+    // 2. Scattered Memories Images
+    // Tip: For Dropbox links, make sure they end with 'raw=1' (direct stream) instead of 'dl=0' (webpage preview).
+    // The engine automatically corrects regular dropbox links to raw=1 for your convenience.
+    const images = [
+      "https://www.dropbox.com/scl/fi/xpxsr8o39lyj5kuyy2dz0/IMG_20260703_195536.jpg?rlkey=ni1c3p4ijb9bjf532ngp0euyf&st=b6s6yr5i&raw=1",
+      "https://www.dropbox.com/scl/fi/1jqjor5hikej9ca4bmfx8/IMG_20260427_183447_564.jpg?rlkey=09x9kwhiaqc7e0v64zzvptfp1&st=txbcfq6w&raw=1",
+      "https://www.dropbox.com/scl/fi/vjwutu1p1sy01mfhfahzj/IMG_20260319_172332_471.jpg?rlkey=kvpxa2h5gnafb3oh8ny0vek4q&st=z7pseffj&raw=1",
+      "https://www.dropbox.com/scl/fi/0mfd50vuin6tjhnawge1d/IMG_20260304_182927_794.jpg?rlkey=9peobfq45siynx84hynvxoqwk&st=w47hxgh9&raw=1",
+      "https://www.dropbox.com/scl/fi/hkukmlqh44tej48diowtz/IMG_20260216_210523_825.jpg?rlkey=j1avvcsn1kc630c0ium63pwc0&st=z52n83hp&raw=1"
+    ];
+
+    // Optional captions for your scattered images (matching the array index)
+    const captions = [
+      "My Favorite Smile ❤️",
+      "Unconditional Love 🫶",
+      "Forever & Always 💞",
+      "Luckiest With You 🍀",
+      "My Queen Sompriti 👑"
+    ];
+
+    // 3. Background Music MP3 URL (Dropbox link or direct MP3)
+    // The engine automatically corrects regular dropbox links to raw=1 for direct streaming.
+    // If you don't have a custom one yet, we use a beautiful romantic soft piano music.
+    const music = "https://www.dropbox.com/scl/fi/83f6h2i8y252acdz91vsy/Your-thoughts-song-lyrics-_Nav-singh-_lyrics-_viralsong-_ytshorts-_explore-MP3_160K.mp3?rlkey=dvdg42zubuhrdjyef9whtxt23&st=xy35kldp&dl=0";
+
+    // 4. Sincere Love Letter Content
+    // Use '\n\n' to separate paragraphs so that they animate individually on scroll.
+    const loveLetterText = `Happy Half-Yearly Anniversary my babbbyyy!! 🥹💖🎉
+
+I can't tell in words how happy I am that I got a girl like you in my life. 🫶💕 You're my biggest win 🏆, best friend 🫂, wife 💍, mother 🤍, goddess 👑✨, and everything. You're my life. ❤️ The day you came into my life was the <span class="letter-highlight">BESTESTESTEST</span> day of my life. 🌎💞
+
+You are my love, and everything of mine completely belongs to you. 💖 My soul ❤️🩹, my body 🫂, my money 💸, my morals 🤝, my respect 🙇, my ego 😤, and my <span class="letter-highlight">LOVE</span>. 💕🥹
+
+I'm truly happy that I've completed 6 months with the right person... actually, the bestest person of my life. 🥰🎀 You were with me during my exams 📚, during my loneliest time 🌧️, when everyone left me 💔, when I was losing 😞... and after all of this, you're still with me. 🤍
+
+According to me, I'm really really really really really really really really really <span class="letter-highlight">the luckiest person</span> in the whole fricking world. 🍀🌎❤️
+
+Not only that, nowadays money has become a symbol of love. 💸💔 I'm truly sorry I haven't even spent a single dime on you because I can't. 😞 And really, thank you for understanding me and my problems so deeply. 🥹🤍 I promise I'll spend more than anyone in the world on you one day. 💎✨ I'll buy everything that makes you happy. 🎁🌹 I'm not self-independent right now, but the day I become financially wealthy, <span class="letter-highlight">I'll earn only for you</span> because I want to see you smile every single day. 😊💖 I can't explain how much I love your smile, your giggles 🤭, your grins 😁, and everything about you. ❤️
+
+You are my Tuk-Tuki 🐥, Rasmalai 🍮, Mishti-Doi 🍨, Baby 👶💕, Mommy 🤍, Babu 🥺, Cutie 🧸, Butki 🐻, Sampi 💖, Tharkulli 😭😂, Panipuri 🥟, Chhena 🧀, Rasgulli 🍡, and <span class="letter-highlight">MY SOMPRITI</span>. 💞👑
+
+It's only been 6 months, and I already can't live without you. 🥺❤️ I've heard humans have 7 lives. 🌌 I hope this is my first because I want to spend the remaining 6 lives with you. ♾️💍
+
+Before you came into my life, I was anxious 😔, depressed 🌧️, sad 💔, and everything felt unstable. But from the day you came into my life and became my partner, everything started becoming really really really lovable and beautiful. 🌸🌈💕
+
+I love you so much, mera babu. 🥹❤️ I will never, ever leave you. 🤞💖 And the only cheating I'll ever do is... <span class="letter-highlight">I'll always let you win</span>. 😝🏆❤️ Except that, cheating isn't even a word for me. 🚫💔
+
+You are my biggest win 🏆, and having you is my biggest happiness. 🥹💝 I really, really love you, meri Mishti-Doi. 🎀🍨💖♾️`;
+
+
+    /* ==========================================
+       AUDIO ENGINE & INTERACTION BINDERS
+       ========================================== */
+    const audio = document.getElementById('audio-player');
+    let isMusicPlaying = false;
+
+    // Direct stream link converter for Dropbox
+    function getDirectStreamLink(url) {
+      if (url.includes('dropbox.com')) {
+        let clean = url.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace('dropbox.com', 'dl.dropboxusercontent.com');
+        clean = clean.replace(/(\?|&)dl=0/, '');
+        if (clean.includes('?')) {
+          return clean + '&raw=1';
+        } else {
+          return clean + '?raw=1';
+        }
+      }
+      return url;
+    }
+
+    // Initialize audio player
+    audio.src = getDirectStreamLink(music);
+    audio.volume = 0.4;
+
+    function playMusic() {
+      audio.play().then(() => {
+        isMusicPlaying = true;
+        updateMusicUI();
+      }).catch(err => {
+        console.log("Autoplay blocked, waiting for user interaction.", err);
+      });
+    }
+
+    function toggleMusic() {
+      if (isMusicPlaying) {
+        audio.pause();
+        isMusicPlaying = false;
+      } else {
+        audio.play();
+        isMusicPlaying = true;
+      }
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const btn = document.getElementById('dock-music');
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      
+      if (isMusicPlaying) {
+        btn.classList.add('active-music');
+        icon.innerHTML = '💖';
+        label.innerHTML = 'Music On';
+      } else {
+        btn.classList.remove('active-music');
+        icon.innerHTML = '❤️';
+        label.innerHTML = 'Music Off';
+      }
+    }
+
+    // Try playing on direct page interaction to satisfy browser constraints
+    document.addEventListener('click', function autoPlayAttempt() {
+      if (!isMusicPlaying) {
+        playMusic();
+      }
+      document.removeEventListener('click', autoPlayAttempt);
+    }, { once: true });
+
+    document.addEventListener('touchstart', function autoPlayAttemptTouch() {
+      if (!isMusicPlaying) {
+        playMusic();
+      }
+      document.removeEventListener('touchstart', autoPlayAttemptTouch);
+    }, { once: true });
+
+
+    /* ==========================================
+       HERO TYPING INTERACTION
+       ========================================== */
+    const heroTypingText = "«To My Beautiful Sompriti 💕»";
+    const typingElement = document.getElementById('typing-text');
+    let charIndex = 0;
+
+    function startTypingAnimation() {
+      if (charIndex < heroTypingText.length) {
+        typingElement.innerHTML += heroTypingText.charAt(charIndex);
+        charIndex++;
+        setTimeout(startTypingAnimation, 110);
+      } else {
+        // Stop cursor blinking, let it settle, then fade subtitle
+        typingElement.style.borderRight = "none";
+        document.getElementById('hero-sub').classList.add('visible');
+      }
+    }
+
+
+    /* ==========================================
+       DYNAMICAL MEMORIES PHOTO SCATTERER
+       ========================================== */
+    const galleryContainer = document.getElementById('gallery-container');
+
+    function initializeGallery() {
+      const containerWidth = galleryContainer.offsetWidth || window.innerWidth;
+      const isMobile = window.innerWidth <= 768;
+      
+      // Determine scattering spread
+      const cardWidth = isMobile ? 170 : 240;
+      const cardHeight = isMobile ? 240 : 320;
+      const margin = 20;
+      
+      // Place cards spaced out across the container with calculated overlap offsets
+      const step = (containerWidth - cardWidth - margin * 2) / (images.length - 1 || 1);
+
+      images.forEach((url, index) => {
+        const directUrl = getDirectStreamLink(url);
+        
+        const wrapper = document.createElement('div');
+        wrapper.className = 'memory-wrapper';
+        
+        // Random layout parameters to simulate natural scattering on table
+        const randomRot = 35 + Math.random() * 10; // strictly between 35 and 45 degrees
+        const rotSign = Math.random() > 0.5 ? 1 : -1;
+        const finalRotation = rotSign * randomRot;
+        
+        const randomDelay = -Math.random() * 6; // desynchronize initial states
+        const randomDur = 4.5 + Math.random() * 3; // various floating speed cycles
+
+        wrapper.style.setProperty('--float-delay', `${randomDelay}s`);
+        wrapper.style.setProperty('--float-dur', `${randomDur}s`);
+
+        // Compute responsive scattering positions
+        let posX = margin + index * step;
+        // Adding artistic noise offset
+        if (images.length > 1) {
+          posX += (Math.random() - 0.5) * (step * 0.35);
+        }
+        // Constraint boundaries
+        posX = Math.max(margin, Math.min(containerWidth - cardWidth - margin, posX));
+
+        // Offset vertically to form staggered overlay look
+        let posY = 20;
+        if (isMobile) {
+          // Cascade vertically on mobile to prevent extreme side overlap clogging
+          posY = index * 80 + (Math.random() * 20);
+        } else {
+          // Wave pattern for desktop elegance
+          posY = 30 + (index % 2 === 0 ? 0 : 70) + (Math.random() * 30);
+        }
+
+        wrapper.style.left = `${posX}px`;
+        wrapper.style.top = `${posY}px`;
+
+        // Card generation
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.style.setProperty('--rot-angle', `${finalRotation}deg`);
+        card.setAttribute('data-caption', captions[index] || "Us ❤️");
+
+        const img = document.createElement('img');
+        img.src = directUrl;
+        img.alt = captions[index] || "Our memory";
+        img.referrerPolicy = "no-referrer";
+        img.loading = "lazy";
+
+        card.appendChild(img);
+        wrapper.appendChild(card);
+        galleryContainer.appendChild(wrapper);
+
+        // Mobile tap state toggler
+        if (isMobile) {
+          card.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const hasActive = card.classList.contains('active-tap');
+            
+            // Remove active states from other elements
+            document.querySelectorAll('.memory-card').forEach(c => c.classList.remove('active-tap'));
+            
+            if (!hasActive) {
+              card.classList.add('active-tap');
+            }
+          });
+        }
+      });
+
+      // Reset tap states on body touch
+      if (isMobile) {
+        document.body.addEventListener('click', () => {
+          document.querySelectorAll('.memory-card').forEach(c => c.classList.remove('active-tap'));
+        });
+      }
+    }
+
+
+    /* ==========================================
+       DURABLE TOGETHER COUNT-UP TIMER
+       ========================================== */
+    function updateCounter() {
+      const start = new Date(anniversaryDate);
+      const now = new Date();
+      
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+      
+      let totalMonths = years * 12 + months;
+      
+      if (days < 0) {
+        totalMonths--;
+        // Borrow days from the previous calendar month
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      
+      let hours = now.getHours() - start.getHours();
+      let minutes = now.getMinutes() - start.getMinutes();
+      let seconds = now.getSeconds() - start.getSeconds();
+      
+      if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+      }
+      if (minutes < 0) {
+        minutes += 60;
+        hours--;
+      }
+      if (hours < 0) {
+        hours += 24;
+        days--;
+      }
+      if (days < 0) {
+        totalMonths--;
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+
+      // Safeguard against negative initialization values
+      const m = Math.max(0, totalMonths);
+      const d = Math.max(0, days);
+      const h = Math.max(0, hours);
+      const min = Math.max(0, minutes);
+      const s = Math.max(0, seconds);
+
+      document.getElementById('count-months').innerText = String(m).padStart(2, '0');
+      document.getElementById('count-days').innerText = String(d).padStart(2, '0');
+      document.getElementById('count-hours').innerText = String(h).padStart(2, '0');
+      document.getElementById('count-minutes').innerText = String(min).padStart(2, '0');
+      document.getElementById('count-seconds').innerText = String(s).padStart(2, '0');
+    }
+
+    // Refresh every second
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+
+    /* ==========================================
+       LOVE LETTER TEXT COMPILER & PARSER
+       ========================================== */
+    const letterContainer = document.getElementById('letter-content-container');
+
+    function renderLoveLetter() {
+      // Split the text into separate structural paragraphs using double carriage newlines
+      const paragraphs = loveLetterText.split('\n\n');
+      
+      paragraphs.forEach(para => {
+        if (para.trim() === '') return;
+        
+        const pElement = document.createElement('p');
+        pElement.className = 'reveal-p';
+        pElement.innerHTML = para.replace(/\n/g, '<br>'); // preserve single newlines within blocks
+        
+        letterContainer.appendChild(pElement);
+      });
+    }
+
+    renderLoveLetter();
+
+
+    /* ==========================================
+       DYNAMIC FLOATING GRAPHICAL ELEMENTS
+       ========================================== */
+    const emojiPool = ['❤️', '💖', '🌸', '✨', '🎀', '🥹', '🫶', '💕', '💌'];
+
+    function spawnFloatingEmoji() {
+      const emoji = document.createElement('div');
+      emoji.className = 'floating-emoji';
+      
+      // Select random item
+      emoji.innerHTML = emojiPool[Math.floor(Math.random() * emojiPool.length)];
+      
+      // Random scale, opacity, rotation angle, and animation speeds
+      const randomLeft = Math.random() * 100; // viewport percentage
+      const randomScale = 0.6 + Math.random() * 1.1;
+      const randomOpacity = 0.25 + Math.random() * 0.5;
+      const randomDuration = 7 + Math.random() * 9; // seconds to rise
+      const randomRotate = (Math.random() - 0.5) * 360; // deg spin
+
+      emoji.style.left = `${randomLeft}vw`;
+      emoji.style.setProperty('--emoji-scale', randomScale);
+      emoji.style.setProperty('--emoji-opacity', randomOpacity);
+      emoji.style.setProperty('--rise-duration', `${randomDuration}s`);
+      emoji.style.setProperty('--emoji-rotate', `${randomRotate}deg`);
+      
+      document.body.appendChild(emoji);
+
+      // Clean up after animation finishes to prevent DOM footprint leaks
+      setTimeout(() => {
+        emoji.remove();
+      }, randomDuration * 1000);
+    }
+
+    // Loop spawner
+    setInterval(spawnFloatingEmoji, 600);
+
+
+    /* ==========================================
+       60 FPS SPARKLE CANVAS SYSTEM
+       ========================================== */
+    const canvas = document.getElementById('sparkle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class SparkleParticle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height + canvas.height; // spawn off-screen or bottom
+        this.size = 1 + Math.random() * 3.5;
+        this.speedX = (Math.random() - 0.5) * 0.8;
+        this.speedY = -0.3 - Math.random() * 1.2;
+        this.opacity = 0.1 + Math.random() * 0.7;
+        this.fadeSpeed = 0.002 + Math.random() * 0.005;
+        this.color = Math.random() > 0.4 ? '#ffccd5' : '#fff9db'; // soft pinks and soft golds
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        
+        // Sway gently
+        this.speedX += Math.sin(Date.now() * 0.001 + this.size) * 0.01;
+
+        // Wrap around sides
+        if (this.x < 0) this.x = canvas.width;
+        if (this.x > canvas.width) this.x = 0;
+
+        // Reset if goes off top or fades out
+        if (this.y < -10) {
+          this.reset();
+          this.y = canvas.height + 10;
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        
+        // Dynamic soft lighting glow
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Initialize stars pool
+    const particleCount = window.innerWidth < 768 ? 25 : 60;
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new SparkleParticle());
+      // distribute them vertically at start
+      particles[i].y = Math.random() * canvas.height;
+    }
+
+    function animateSparkles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      
+      requestAnimationFrame(animateSparkles);
+    }
+    requestAnimationFrame(animateSparkles);
+
+
+    /* ==========================================
+       DESKTOP EXCLUSIVE GLITTER SPARKLE TRAILS
+       ========================================== */
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let followX = -100;
+    let followY = -100;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      // Instantly move direct pointer
+      cursor.style.left = `${mouseX}px`;
+      cursor.style.top = `${mouseY}px`;
+
+      // Spawn cursor sparkles occasionally (throttled)
+      if (Math.random() < 0.15) {
+        createCursorSparkle(mouseX, mouseY);
+      }
+    });
+
+    // Follower delayed easing (60 FPS smooth lag effect)
+    function easeFollower() {
+      const dx = mouseX - followX;
+      const dy = mouseY - followY;
+      
+      followX += dx * 0.15;
+      followY += dy * 0.15;
+      
+      follower.style.left = `${followX}px`;
+      follower.style.top = `${followY}px`;
+      
+      requestAnimationFrame(easeFollower);
+    }
+    requestAnimationFrame(easeFollower);
+
+    function createCursorSparkle(x, y) {
+      const element = document.createElement('div');
+      element.className = 'cursor-sparkle';
+      
+      // Random asset
+      const assets = ['✨', '🌸', '❤️', '💕'];
+      element.innerHTML = assets[Math.floor(Math.random() * assets.length)];
+      
+      element.style.left = `${x}px`;
+      element.style.top = `${y}px`;
+      
+      // Random directions
+      const dx = (Math.random() - 0.5) * 75;
+      const dy = (Math.random() - 0.5) * 75;
+      const rot = (Math.random() - 0.5) * 360;
+
+      element.style.setProperty('--dx', `${dx}px`);
+      element.style.setProperty('--dy', `${dy}px`);
+      element.style.setProperty('--rot', `${rot}deg`);
+
+      document.body.appendChild(element);
+
+      setTimeout(() => {
+        element.remove();
+      }, 800);
+    }
+
+
+    /* ==========================================
+       INTERSECTION OBSERVER (SCROLL REVEALS)
+       ========================================== */
+    const revealOptions = {
+      root: null,
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target); // trigger once
+        }
+      });
+    }, revealOptions);
+
+    // Bind to general sections
+    document.querySelectorAll('.section-reveal').forEach(sec => {
+      sectionObserver.observe(sec);
+    });
+
+    // Bind to love letter paragraphs individually for typewriter/fade triggers on scroll
+    document.querySelectorAll('.reveal-p').forEach(p => {
+      sectionObserver.observe(p);
+    });
+
+
+    /* ==========================================
+       NAVIGATION & BUTTON CLICK HANDLERS
+       ========================================== */
+    function scrollToSection(id) {
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Toggle navigation dock visibility based on scroll height
+    const bottomDock = document.getElementById('bottom-dock');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        bottomDock.classList.add('visible');
+      } else {
+        bottomDock.classList.remove('visible');
+      }
+    });
+
+    // Custom button ripple trigger binder
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.dock-btn, .scroll-indicator');
+      if (btn) {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const ripple = document.createElement('span');
+        ripple.className = 'btn-ripple';
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        
+        btn.appendChild(ripple);
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      }
+    });
+
+
+    /* ==========================================
+       ON PAGE LOAD INITIALIZATIONS
+       ========================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Begin typing intro
+      setTimeout(startTypingAnimation, 1000);
+      
+      // Initialize scattered image wall
+      initializeGallery();
+    });
+
+  </script>
+</body>
+</html>
